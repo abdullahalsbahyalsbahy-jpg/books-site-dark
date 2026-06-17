@@ -1,0 +1,22 @@
+{
+  "name": "books-library",
+  "version": "1.0.0",
+  "description": "مكتبة قراءة إلكترونية - Books Library Website (HTML, CSS, JS, PHP)",
+  "main": "index.html",
+  "scripts": {
+    "start": "php -S localhost:8000",
+    "serve": "php -S localhost:8000",
+    "dev": "php -S localhost:8000 -t .",
+    "init-db": "mysql -u root -p < php/init_db.sql"
+  },
+  "keywords": [
+    "books",
+    "library",
+    "php",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

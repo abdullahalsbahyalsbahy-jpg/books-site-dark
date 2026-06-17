@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار Responsive - مكتبة القراءة</title>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+        }
+
+        h1 {
+            margin-bottom: 1rem;
+        }
+
+        .screen-info {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        iframe {
+            width: 100%;
+            height: 80vh;
+            border: 3px solid white;
+            border-radius: 12px;
+            background: white;
+            margin-top: 2rem;
+        }
+
+        a {
+            display: inline-block;
+            background: white;
+            color: #4A90E2;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: transform 0.3s;
+        }
+
+        a:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📱 اختبار Responsive</h1>
+        <p>اختبر الموقع على أحجام شاشات مختلفة</p>
+        <div class="screen-info" id="screenInfo"></div>
+        <a href="index.html">← العودة للموقع</a>
+    </div>
+
+    <script>
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            let device = '🖥️ Desktop';
+
+            if (width < 480) device = '📱 Extra Small (XS)';
+            else if (width < 768) device = '📱 Small (SM)';
+            else if (width < 1024) device = '📱 Medium (MD) - Tablet';
+            else if (width < 1440) device = '💻 Large (LG) - Laptop';
+            else if (width < 1920) device = '🖥️ Extra Large (XL)';
+            else device = '📺 Ultra Wide (XXL)';
+
+            document.getElementById('screenInfo').textContent =
+                `${device}\n${width} × ${height}px`;
+        }
+
+        updateScreenInfo();
+        window.addEventListener('resize', updateScreenInfo);
+    </script>
+</body>
+
+</html>
